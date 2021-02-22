@@ -1,0 +1,117 @@
+Source build procedure
+======================
+
+A pre-built version of Gromox is readily available by way of the grammm Linux
+distribution. If you choose to build from source nevertheless, a number of
+dependencies are needed:
+
+* autotools
+* C++17 compiler
+* gumbo-parser
+* jsoncpp
+* libHX
+* Linux-PAM
+* MariaDB Connector/C or compatible
+* OpenSSL or compatible
+* PHP 7/8 headers
+* SQLite3
+* zlib
+
+The procedure is the well-established autotools run. Note that the default
+prefix is /usr, not /usr/local.
+
+For true developers, the ``qconf`` helper script may be used as a typing
+shortcut and to configure the paths such that just-built program binaries, from
+within the source directory, would work with a (pre-existing) Gromox
+installation from the grammm distribution.
+
+The rest of the documentation assumes that Gromox was configured with
+``--prefix=/usr --sysconfdir=/etc --localstatedir=/var``.
+
+
+Runtime desirables
+==================
+
+* A FastCGI server that can execute PHP,
+  to enable AutoDiscover and Free/Busy Scheduling Assistant functions.
+
+* PHP command-line interface,
+  to enable the scheduled/delayed message sending function.
+
+* A mail transfer agent, for the ability to receive messages from, and send
+  messages to, remote SMTP servers on the Internet. Spam handling should also
+  occur in the MTA chain.
+
+* w3m, for improved HTML-to-text conversion.
+
+
+Minimal configuration
+=====================
+
+SQL
+---
+
+An SQL database is used to store (and replicate, if so needed later) users,
+groups and other objects like distribution lists. The default database name
+Gromox's mysql_adaptor plugin will use is ``email``, hence you would create
+that as a blank database. The default database access users is root with no
+password, which fits the default installation of MariaDB too. Any deviations
+will have to be specified in ``/etc/gromox/mysql_adaptor.cfg``; the
+corresponding manpage is mysql_adaptor(4gx). The database can then be populated
+using ``gromox-dbop -C``.
+
+
+x500_org_name
+----------------
+
+Do not bother changing this config directive's default value.
+
+In various daemons, the `x500_org_name` config directive influences the DN used in muidEMSAB entryids. In Exchange, the DN would be derived from the ActiveDirectory hierarchy or something — feel free to google for “X500 DN Exchange” and cringe —, but as far as MAPI is concerned, the value is arbitrary. The x500_org_name ought not be changed after initial installation as it will invalidate participants of e-mail messages, calendar events, etc.
+
+
+exmdb server and path map
+------------------------------
+Work is underway to make /etc/gromox/exmdb_list.txt optional; for now, `/etc/gromox/exmdb_list.txt` needs to be populated from e.g. `/usr/share/gromox/exmdb_list.txt` (rpm) or `data/exmdb_list.txt` (source).
+
+
+User & group
+--------------
+
+sysusers.d snippet for systemd:
+
+```
+u gromox - "Gromox services"
+```
+
+tmpfiles.d snippet for systemd:
+
+```
+d /run/gromox 0775 gromox gromox
+```
+
+(gromox RPM packages will do this on their own already)
+
+
+php-fpm config
+-----------------
+Parts of Gromox are implemented in PHP and need both php-fpm and php-cli. Create a FPM worker pool for gromox, for example in `/etc/php8/php-fpm.d/gromox.conf` similar to:
+
+```
+[gromox]
+  user = gromox
+  group = gromox
+  listen = /run/gromox/php-fpm.sock
+  listen.owner = gromox
+  listen.group = gromox
+  listen.mode = 0666
+  pm = dynamic
+  pm.max_children = 100
+  pm.start_servers = 10
+  pm.min_spare_servers = 10
+  pm.max_spare_servers = 20
+  catch_workers_output = yes
+  php_admin_value[error_log] = /var/log/gromox/php-fpm.log
+  php_admin_value[memory_limit] = 256M
+```
+
+/run/gromox/php-fpm.sock coincides with the built-in default config for mod_fastcgi(4gx).
