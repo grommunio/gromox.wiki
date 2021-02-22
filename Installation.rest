@@ -70,7 +70,7 @@ x500_org_name
 
 Do not bother changing this config directive's default value.
 
-In various daemons, the `x500_org_name` config directive influences the DN used in muidEMSAB entryids. In Exchange, the DN would be derived from the ActiveDirectory hierarchy or something — feel free to google for “X500 DN Exchange” and cringe —, but as far as MAPI is concerned, the value is arbitrary. The x500_org_name ought not be changed after initial installation as it will invalidate participants of e-mail messages, calendar events, etc.
+In various daemons, the ``x500_org_name`` config directive influences the DN used in muidEMSAB entryids. In Exchange, the DN would be derived from the ActiveDirectory hierarchy or something — feel free to google for “X500 DN Exchange” and cringe —, but as far as MAPI is concerned, the value is arbitrary. The x500_org_name ought not be changed after initial installation as it will invalidate participants of e-mail messages, calendar events, etc.
 
 
 Config files
@@ -112,7 +112,7 @@ d /run/gromox 0775 gromox gromox
 
 php-fpm config
 -----------------
-Parts of Gromox are implemented in PHP and need both php-fpm and php-cli. Create a FPM worker pool for gromox, for example in `/etc/php8/php-fpm.d/gromox.conf` similar to:
+Parts of Gromox are implemented in PHP and need both php-fpm and php-cli. Create a FPM worker pool for gromox, for example in ``/etc/php8/php-fpm.d/gromox.conf`` similar to:
 
 ```
 [gromox]
@@ -132,7 +132,7 @@ Parts of Gromox are implemented in PHP and need both php-fpm and php-cli. Create
   php_admin_value[memory_limit] = 256M
 ```
 
-/run/gromox/php-fpm.sock coincides with the built-in default config for mod_fastcgi(4gx).
+``/run/gromox/php-fpm.sock`` coincides with the built-in default config for mod_fastcgi(4gx).
 
 
 queuedir for LDA/SMTP
@@ -148,4 +148,12 @@ for i in /var/lib/gromox /var/lib/gromox/queue /var/lib/gromox/queue/clone \
         chmod 775 "$i"
 done
 touch /var/lib/gromox/queue/token.ipc
+```
+
+
+Further reading
+------------------
+
+```
+man gromox
 ```
