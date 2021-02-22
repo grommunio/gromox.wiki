@@ -65,6 +65,23 @@ create or delete users. The grammm Administration Backend is in charge of user
 management, and this role will need more permissions.
 
 
+SSL certificates
+-------------------
+
+Have a PEM-encoded certificate and key ready. The cert file should contain any necessary sections of the certificate chain (in case those CAs are not already available by way of ``/etc/ssl/certs``). openSSL generally allows having the cert and the key in the same file, if you wish to do so. Add to `/etc/gromox/http.cfg`:
+
+```
+listen_ssl_port = 443
+http_support_ssl = true
+http_certificate_path = /etc/gromox/mydomain.pem
+http_private_key_path = /etc/gromox/mydomain.key
+```
+
+The Gromox Autodiscover handler `forces`__ a HTTPS redirect, which is why a certificate should indeed be set up.
+
+__ https://github.com/grammm-dev/gromox/blob/master/exch/php/ews/autodiscover.php#L24
+
+
 x500_org_name
 ----------------
 
@@ -151,8 +168,36 @@ touch /var/lib/gromox/queue/token.ipc
 ```
 
 
-Further reading
-------------------
+SMTP
+----
+
+exchange_emsmdb.cfg and zcore.cfg implicitly default to using localhost:25 as outgoing SMTP.
+gromox-smtp listens on port 25 by default, but it is only the LDA, so such setup would only allow to send mail locally.
+To enable Internet mail or to add spam filtration, you will have reconfigure gromox-smtp to listen on port 24 rather than 25, and install a full MTA like Postfix with configuration directives similar to:
+
+```
+virtual_mailbox_domains = mydomain.de myotherdomain.com
+virtual_transport = smtp:localhost:24
+```
+
+
+Service start
+---------------
+
+``systemctl start <...>``
+
+* ``gromox-http`` — at the very least, the main process needs to be started. This is sufficient for e.g. Outlook to open and browse mailboxes.
+* ``gromox-adaptor`` — caches SQL data and generates work files used by other daemons
+* ``gromox-zcore`` — the zcore process is needed by anything using php-mapi (grammmm-web, grammm-sync, ...)
+* ``gromox-smtp`` — SMTP half of the local delivery agent (for incoming mail)
+* ``gromox-delivery`` — Dequeueing half of the local delivery agent
+* ``gromox-imap`` — for ye Thunderbird
+
+
+See also
+----------
+
+Further reading for operations.
 
 ```
 man gromox
