@@ -4,4 +4,4 @@ Gromox: A made-up word that was chosen based on a set of initial constraints: ma
 
 ### That bird
 
-Many mail-related software has some bird reference. As kind of a running gag, Gromox uses one as well. It does not depict any particular one species, however the drawing started off with a hawk head, coupled with a “puffy” pigeon body. Color was chosen based on the mountain bluebird. The black line and beak are based on the blue ringed parakeet.
+Many mail-related software has some bird reference. As kind of a running gag, Gromox uses one as well. It does not depict any particular one species, however the drawing started off with a hawk head, coupled with a “wide” pigeon body. Color was chosen based on the mountain bluebird. The black line and beak are based on the blue ringed parakeet.
