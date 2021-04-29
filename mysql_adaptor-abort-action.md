@@ -1,4 +1,5 @@
 Applies to releases before: gromox-0.22
+
 Applies to snapshots before: gromox-0.21-68-gd784188d
 
 >Apr 28 09:18:30 mail delivery[13174]: [mysql_adaptor]: Current schema n71. Update available: n74. Configured action: abort
