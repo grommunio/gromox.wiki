@@ -1,6 +1,6 @@
 ### Etymology
 
-Gromox: A made-up word that was chosen based on a set of initial constraints: max. 3 syllables, preferably CV patterned, and the domain must be free. It would be great if one or more of the letters 'M', 'G', 'O', 'E'/'X' — because mail, groupware, and so on — could make an appearance. Like Linux (the software) or Ottawa (the city), Gromox falls into the category of proper names.
+Gromox ([ˈɡɹɔ̝.mɔks], [ˈɡʁo.mɔks]): A made-up word that was chosen based on a set of initial constraints: max. 3 syllables, preferably CV patterned, and the domain must be free. It would be great if one or more of the letters 'M', 'G', 'O', 'E'/'X' — because mail, groupware, and so on — could make an appearance. Like Linux (the software) or Ottawa (the city), Gromox falls into the category of proper names.
 
 ### That bird
 
