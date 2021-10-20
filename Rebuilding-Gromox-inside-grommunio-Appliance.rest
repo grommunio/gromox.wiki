@@ -50,3 +50,13 @@ In case you did download and built it as root (by no means recommended, but what
  cp /etc/gromox/http.cfg http.cfg
  echo data_file_path=/root/gromox/data >>http.cfg
  ./http -c http.cfg
+
+
+Other utitiles
+==============
+
+.. code-block::
+
+ zypper in sqlite3
+
+For manual inspection of the sqlite db files in ``/var/lib/gromox/user``. (Normally, the appliance just has libsqlite3, which is sufficient for its own purposes.)
