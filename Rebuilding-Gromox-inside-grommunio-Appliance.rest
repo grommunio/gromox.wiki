@@ -34,7 +34,7 @@ When the grommunio repository is known to zypper, one can request to install the
 Source download
 ===============
 
-.. code-block:: c
+.. code-block::
 
  zypper in git
  git clone https://github.com/gromox/gromox
