@@ -43,7 +43,7 @@ Source download
 Running just-built version from source checkout
 ==============================================
 
-In case you did download and built it as root (by no means recommended, but whatever), remember to ``chmod a+x /root``, since that directory is often 0700 instead of the more usual 0711 of /home subdirs. Programs switch to unprivileged mode but still need to find their plugins (which in this specific case are in e.g. ``/root/gromox/.libs``). Note that data files are _not_ read from the checkout; the original programs in ``/usr/libexec/gromox`` as well as the just-built version behave the same and scan the same set of directories… which is just the space below ``/usr/share/gromox`` by default. To test updates to data files, they will have to be copied from the checkout to /usr; else, one can run with an alternate config, e.g.
+In case you did download and built it as root (by no means recommended, but whatever), remember to ``chmod a+x /root``, since that directory is often 0700 instead of the more usual 0711 of ``/home`` subdirs. Programs switch to unprivileged mode but still need to find their plugins (which in this specific case are in e.g. ``/root/gromox/.libs``). Note that data files are *not* read from the checkout; the original programs in ``/usr/libexec/gromox`` as well as the just-built version behave the same and scan the same set of directories… which is just the space below ``/usr/share/gromox`` by default. To test updates to data files, they will have to be copied from the checkout to ``/usr``; else, one can run with an alternate config, e.g.
 
 .. code-block::
 
