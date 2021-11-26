@@ -4,7 +4,6 @@ The meaning of the narrow string characters is dependent on the current locale; 
 
 In the Windows C libraries and interfaces, the ``wchar_t`` type represents UTF-16LE. Regarding ``struct SPropValue`` and functions like ``IMessage::GetProps``, ``IMessage::SetProps``, the ``PT_STRING8`` property type indicates a narrow string and ``PT_UNICODE`` indicates a wide string. Similar applies to multi-value properties (``PT_MV_STRING8``, ``PT_MV_UNICODE``).
 
-
 In the KGWC C++ implementation (_mapi4linux_), ``struct SPropValue`` etc. behave similarly. On Linux-glibc, ``wchar_t`` represents UTF-32. This encoding difference compared to Windows has little consequence, if any. In both instances, a C statement such as ``someprop.Value.lpszW = L"foo";`` is valid.
 
 Gromox has no MSMAPI/COM-like application interface. The application interface that it does have however, uses UTF-8 encoding throughout, for both PT_STRING8 and PT_UNICODE tags.
@@ -19,7 +18,7 @@ In the Gromox Z-MAPI PHP environment, ``PT_UNICODE`` is equally unused for the s
 
 Network protocols
 =================
-The Exchange protocols OXNSPI and OXCROPS transfer wide strings as UTF-16LE. Since the protocols specify both PT_STRING8 and PT_UNICODE, it is presumed that MAPI properties are simply passed as-is.
+The Exchange protocols OXNSPI and OXCROPS transfer wide strings as UTF-16LE. The protocols specify that both PT_STRING8 and PT_UNICODE can be transferred, however, in practice, the emsmdb.dll connector modifies proptags during upload (e.g. ``SetProps``) and transmits only PT_UNICODE-typed strings in modern systems.
 
 The KGWC SOAP protocol transfers strings as UTF-8 (cf. ``CopyMAPIPropValToSOAPPropVal``), so character set conversion may happen on the client side in the connector (``zarafa6.dll``/``libkcclient.so``). Property tags are not modified when they are sent to the KC server. I think this was done so that PT_STRING8 properties set on an object also read back as PT_STRING8-typed (e.g. ``IMessage::SetProps`` followed by ``IMessage::GetPropList``).
 
@@ -28,7 +27,7 @@ The Gromox EXMDB and MIDB protocols transfer strings as UTF-8. (This follows fro
 
 Servers
 =======
-Exchange stores string properties presumably as UTF-16LE (would have to locate the database file on disk for verification).
+Exchange stores string properties presumably as they come from the network.
 
 KGWC stores string properties as UTF-8 in SQL. Because the network protocol requirements already made the client send UTF-8, there is no conversion work for the server. Property tags are not modified. Overall, it is very common to see Unicode strings and a type of 0x1E (PT_STRING8) in the SQL database. 0x1F (PT_UNICODE) makes a rather seldom appeareance.
 
