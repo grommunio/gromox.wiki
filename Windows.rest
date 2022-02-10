@@ -3,12 +3,13 @@ Available providers
 
 
 ================   ========================   =============================================
-On-disk             PR_PROVIDER_DLL_NAME        PR_SERVICE_NAME
+On-disk            PR_PROVIDER_DLL_NAME       PR_SERVICE_NAME
 ================   ========================   =============================================
-``emsmdb32.dll``   ``EMSMDB.DLL``              ``MSEMS`` (AB), ``MSEMS`` (MS), ``MSEMS`` (XP)
-``contab32.dll``   ``CONTAB.DLL``              ``CONTAB``
-``pstprx32.dll``   ``PSTPRX.DLL``              ``EAS``
-``pstprx32.dll``   ``PSTPRX.DLL``              ``INTERSTOR``
+``emsmdb32.dll``   ``EMSMDB.DLL``             ``MSEMS`` (AB), ``MSEMS`` (MS), ``MSEMS`` (XP)
+``mspst32.dll``    ``MSPST.DLL``              ``MSPST MS``
+``contab32.dll``   ``CONTAB.DLL``             ``CONTAB``
+``pstprx32.dll``   ``PSTPRX.DLL``             ``EAS``
+``pstprx32.dll``   ``PSTPRX.DLL``             ``INTERSTOR``
 ================   ========================   =============================================
 
 https://docs.microsoft.com/en-us/office/client-developer/outlook/mapi/mapi-architecture-overview
