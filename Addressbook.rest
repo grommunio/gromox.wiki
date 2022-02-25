@@ -1,0 +1,64 @@
+============================
+AB object data with Exchange
+============================
+
+PAB Distribution Lists
+======================
+* PR_MESSAGE_CLASS=`IPM.DistList`
+
+Properties that may appear on GAL objects
+=========================================
+* PR_COMMENT: basic description
+* PR_DISPLAY_TYPE: relevant for icon
+* PR_DISPLAY_TYPE_EX
+* PR_EMS_AB_DL_SENDER_HINT_TRANSLATIONS (PT_MV_UNICODE): another description field, supposedly limited to 175 Unicode chars
+* PR_EMS_AB_EXTERNAL_MEMBER_COUNT
+* PR_EMS_AB_TOTAL_MEMBER_COUNT
+* PR_EMS_AB_INSTANCE_TYPE=0x4
+* PR_EMS_AB_PROXY_ADDRESSES: aliases
+* PR_EMS_AB_USN_CHANGED: cf. LDAP entry
+* PR_EMS_AB_USN_CREATED: cf. LDAP entry
+* PR_SMTP_ADDRESS
+* 0x68c40102: a 16-byte GUID
+* 0x8202001f: display name
+* 0x8cb1001f: X500 for the/a sysmailbox
+* 0x8cb30003: join restrictions for DLs. 0=free to join, 1=exclusive approval by owner, 2=moderated by owner
+* 0x8cb40003: leave restrictions for DLs. 0=free to leave, 1=exclusive approval by owner
+* 0x8c9f001f: some language list (`de-DE,bn-BD`)
+
+GAL Normal User
+===============
+Distinguishing characteristics:
+
+* PR_DISPLAY_TYPE=0x1 DT_MAILUSER
+* PR_DISPLAY_TYPE_EX=0x40000000 (Flags: DTE_FLAG_ACL_CAPABLE, Remote: DT_MAILUSER, Local: DT_MAILUSER)
+
+GAL Distribution List
+=====================
+* PR_DISPLAY_TYPE_EX=0x1 (Flags: 0, Remote: DT_MAILUSER, Local: DT_DISTLIST)
+* PR_DISPLAY_TYPE=1 DT_DISTLIST
+* PR_OBJECT_TYPE=8 MAPI_DISTLIST
+* 0x8cb60003=6
+* 0x8ccc0003=0
+* 0x8cec0003=1
+* 0x8d0f0003=1
+* members stored using contents table
+
+GAL Dynamic Distribution List
+=============================
+DDLs are not present in the content table of "Root Container\All Lists\All Distribution Lists", likely due to the implied PR_DISPLAY_TYPE filter.
+
+* PR_DISPLAY_TYPE_EX=0x1 (Flags: 0, Remote: DT_MAILUSER, Local: DT_DISTLIST)
+* PR_DISPLAY_TYPE=3 DT_AGENT
+* PR_OBJECT_TYPE=6 DT_MAILUSER
+* 0x8cb60003=6
+* 0x8ccc0003=0
+* 0x8cec0003=1
+
+GAL Security Group
+==================
+In Exchange, “distribution groups cannot be used to control security” (hence the need for security groups).
+
+* PR_DISPLAY_TYPE_EX=0x40000009 (Flags: DTE_FLAG_ACL_CAPABLE, Remote: DT_MAILUSER, Local: DT_SEC_DISTLIST)
+* PR_DISPLAY_TYPE=1 DT_DISTLIST
+* PR_OBJECT_TYPE=8 MAPI_DISTLIST
