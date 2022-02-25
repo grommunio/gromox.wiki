@@ -2,9 +2,33 @@
 AB object data with Exchange
 ============================
 
-PAB Distribution Lists
-======================
+PAB Contact
+===========
+* PR_OBJECT_TYPE=5 MAPI_MESSAGE
+* PR_MESSAGE_CLASS=`IPM.Contact`
+* PidLidEmail1AddressType=`SMTP`/`EX`
+
+Contact shown in AB Hierarchy as:
+
+* PR_ADDRTYPE=`SMTP`/`EX`
+* PR_DISPLAY_TYPE=0 DT_MAILUSER
+* PR_OBJECT_TYPE=6 MAPI_MAILUSER
+
+PAB Contact Group
+=================
+* PR_OBJECT_TYPE=5 MAPI_MESSAGE
 * PR_MESSAGE_CLASS=`IPM.DistList`
+* members in PidLidDistributionListOneOffMembers (PSETID_Address:0x8054:PT_MV_BINARY)
+* members in PidLidDistributionListMembers (PSETID_Address:0x8055:PT_MV_BINARY)
+* entryids found in 8054 are all muidOOP
+* entryids found in 8055 can be either muidOOP or WAB_GUID {d3ad91c0-9d51-11cf-a4a9-00aa0047faa4} wrapping muidEMSAB
+
+PABCG shown in AB Hierarchy as:
+
+* PR_ADDRTYPE=`MAPIPDL`
+* PR_DISPLAY_TYPE_EX={unset}
+* PR_DISPLAY_TYPE=5 DT_PRIVATE_DISTLIST
+* PR_OBJECT_TYPE=8 MAPI_DISTLIST
 
 Properties that may appear on GAL objects
 =========================================
@@ -12,6 +36,7 @@ Properties that may appear on GAL objects
 * PR_DISPLAY_NAME: display name
 * PR_DISPLAY_TYPE: relevant for icon
 * PR_DISPLAY_TYPE_EX
+* PR_EMAIL_ADDRESS: limit of 128 chars with EX addrtype
 * PR_EMS_AB_COUNTRY_NAME: ISO code
 * PR_EMS_AB_DL_SENDER_HINT_TRANSLATIONS (PT_MV_UNICODE): another description field, supposedly limited to 175 Unicode chars
 * PR_EMS_AB_EXTERNAL_MEMBER_COUNT
@@ -27,7 +52,7 @@ Properties that may appear on GAL objects
 * 0x68c40102: a 16-byte GUID
 * 0x8202001f: display name
 * 0x8c730102: 16-byte GUID
-* 0x8c750102: 12-byte blob
+* 0x8c750102: 12-byte fixed blob `0101 000000000005 0A000000`, present on shared mailboxes and room/equipment
 * 0x8cb1001f: X500 for the/a sysmailbox
 * 0x8cb30003: join restrictions for DLs. 0=join only via owner, 1=free to join, 2=moderated
 * 0x8cb40003: leave restrictions for DLs. 0=leave only via owner, 1=free to leave
@@ -43,18 +68,38 @@ Distinguishing characteristics:
 
 * PR_DISPLAY_TYPE=0 DT_MAILUSER
 * PR_DISPLAY_TYPE_EX=0x40000000 (Flags: DTE_FLAG_ACL_CAPABLE, Remote: DT_MAILUSER, Local: DT_MAILUSER)
+* PR_OBJECT_TYPE=6 MAPI_MAILUSER
+* OL Icon: grey silhouette
+
+GAL External Contact
+====================
+
+* PR_DISPLAY_TYPE=6 DT_REMOTE_MAILUSER
+* PR_DISPLAY_TYPE_EX=6 (Remote: DT_MAILUSER, Local: DT_REMOTE_MAILUSER)
+* PR_OBJECT_TYPE=6 MAPI_MAILUSER
+* PR_ADDRTYPE=EX
+* OL Icon: blue silhouette, grey world frame
+
+GAL Contact
+===========
+
+* PR_DISPLAY_TYPE=0 DT_MAILUSER
+* PR_DISPLAY_TYPE_EX=6 (Remote: DT_MAILUSER, Local: DT_REMOTE_MAILUSER)
+* PR_OBJECT_TYPE=6 MAPI_MAILUSER
 
 GAL Room
 ========
 * PR_DISPLAY_TYPE_EX=0x7 (Remote: DT_MAILUSER, Local: DT_ROOM)
 * PR_DISPLAY_TYPE=0 DT_MAILUSER
+* PR_OBJECT_TYPE=6 MAPI_MAILUSER
 * 0x0806001f: `Room`
 * 0x0808001f: `ResourceType:Room`
 
 GAL Equipment
 =============
-* PR_DISPLAY_TYPE_EX=0x7 (Remote: DT_MAILUSER, Local: DT_ROOM)
+* PR_DISPLAY_TYPE_EX=0x8 (Remote: DT_MAILUSER, Local: DT_EQUIPMENT)
 * PR_DISPLAY_TYPE=0 DT_MAILUSER
+* PR_OBJECT_TYPE=6 MAPI_MAILUSER
 * 0x0806001f: `Equipment`
 * 0x0808001f: `ResourceType:Equipment`
 
@@ -84,3 +129,17 @@ In Exchange, “distribution groups cannot be used to control security” (hence
 * PR_DISPLAY_TYPE_EX=0x40000009 (Flags: DTE_FLAG_ACL_CAPABLE, Remote: DT_MAILUSER, Local: DT_SEC_DISTLIST)
 * PR_DISPLAY_TYPE=1 DT_DISTLIST
 * PR_OBJECT_TYPE=8 MAPI_DISTLIST
+
+GAL Public Folder
+=================
+
+* PR_DISPLAY_TYPE_EX={unset}
+* PR_DISPLAY_TYPE=2 DT_FORUM
+* PR_OBJECT_TYPE=3 MAPI_FOLDER
+* 0x8cb60003=0
+* 0x8ccc0003=0
+
+Icon select
+===========
+
+Based upon just PR_DISPLAY_TYPE_EX. Same icon given for DT_DISTLIST and DT_SEC_DISTLIST.
