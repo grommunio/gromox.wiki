@@ -1,1 +1,2 @@
 * 536 million users (2^29-17), ab_tree minid limit
+* 536 million domains (2^29-17), ab_tree minid limit
