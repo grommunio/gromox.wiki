@@ -1,4 +1,16 @@
+Accounts / Address book:
+
 * 536 million users (2^29-17), ab_tree minid limit
 * 536 million domains (2^29-17), ab_tree minid limit
 * 536 million groups (2^29-17), ab_tree minid limit
 * 536 million AB classes (2^29-17), ab_tree minid limit
+
+Mailbox:
+
+* size: 16 exabytes (`PR_MESSAGESIZE_EXTENDED` range is 2^64, the unit in bytes)
+* quota: 4 terabytes (`PR_SENDQUOTA_LIMIT` range is 2^32, the unit is kilobytes)
+* 281 trillion objects (Global Counter range is 2^48)
+* 140 trillion changes (2^47-1), ``CHANGE_NUMBER_BEGIN``
+* 2000 receive folders, ``MAXIMUM_RECEIVE_FOLDERS``
+* 10000 folders, ``MAXIMUM_STORE_FOLDERS``
+* 28672 named properties, ``MAXIMUM_PROPNAME_NUMBER``
