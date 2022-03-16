@@ -1,9 +1,9 @@
 Accounts / Address book:
 
-* 2.1 billion users (2^31-17), ab_tree minid limit
-* 536 million domains (2^29-17), ab_tree minid limit
-* 536 million groups (2^29-17), ab_tree minid limit
-* 536 million AB classes (2^29-17), ab_tree minid limit
+* 2.1 billion users (2^31-16), ab_tree minid limit
+* 536 million domains (2^29-16), ab_tree minid limit
+* 536 million groups (2^29-16), ab_tree minid limit
+* 536 million AB classes (2^29-16-1), ab_tree minid limit
 
 Mailbox:
 
