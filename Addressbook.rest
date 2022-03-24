@@ -8,8 +8,8 @@ When adding a new personal contact, if the address in the Email field has *not* 
 More notes
 ==========
 
-muidContabDll = `00000000…`.
-PR_AB_PROVIDER_ID is `muidContabDll` with one bit removed: ``.
+muidContabDll = `FE42AA0A18C71A10E8850B651C240000`.
+PR_AB_PROVIDER_ID is `muidContabDll` with one bit removed: `FD42AA0A18C71A10E8850B651C240000`.
 
 ==============
 AB object data
