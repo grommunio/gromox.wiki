@@ -1,3 +1,9 @@
+============
+Outlook bugs
+============
+
+When adding a new personal contact, if the address in the Email field has *not* been underlined, then the property ``PidLidAddressBookProviderArray`` will have value ``0``. The contact will not show up in the AB Hierarchy Root (CONTAB.DLL) ► Outlook Address Book  ► Contacts folder, because that uses a restriction of ``PR_MESSAGE_CLASS == IPM.DistList || (PR_MESSAGE_CLASS == IPM.Contact && PidLid..Array != 0)`` on the PAB.
+
 ============================
 AB object data with Exchange
 ============================
