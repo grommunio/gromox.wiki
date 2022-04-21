@@ -1,3 +1,0 @@
-This page has been migrated to `install.rst`__.
-
-__ https://github.com/grammm-dev/gromox/blob/master/doc/install.rst
