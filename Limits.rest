@@ -14,3 +14,7 @@ Mailbox:
 * 2000 receive folders, ``MAXIMUM_RECEIVE_FOLDERS``
 * 10000 folders, ``MAXIMUM_STORE_FOLDERS``
 * 28672 named properties, ``MAXIMUM_PROPNAME_NUMBER``
+
+Outlook limits:
+
+* PFF files are said to have a technical limit of 4096 TB, but Outlook has imposed `extra arbitary limits <https://support.microsoft.com/en-gb/topic/how-to-configure-the-size-limit-for-both-pst-and-ost-files-in-outlook-2f13f558-d40e-9c2a-e3b6-02806fa535f4>`_.
