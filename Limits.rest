@@ -7,13 +7,13 @@ Accounts / Address book:
 
 Mailbox:
 
-* size: 16 exabytes (`PR_MESSAGESIZE_EXTENDED` range is 2^64, the unit in bytes)
-* quota: 4 terabytes (`PR_SENDQUOTA_LIMIT` range is 2^32, the unit is kilobytes)
+* size: 16 exabytes (``PR_MESSAGESIZE_EXTENDED`` range is 2^64, the unit in bytes)
+* quota: 4 terabytes (``PR_SENDQUOTA_LIMIT`` range is 2^32, the unit is kilobytes)
 * 281 trillion objects (Global Counter range is 2^48)
-* 140 trillion changes (2^47-1), ``CHANGE_NUMBER_BEGIN``
+* 140 trillion changes (2^47-1, due to ``CHANGE_NUMBER_BEGIN``. ~ The CNSET numbers don't share a space with GLOBCNT, so perhaps CHANGE_NUMBER_BEGIN=0 like EXC can be used, raising the limit to 2^48-1.)
 * 2000 receive folders, ``MAXIMUM_RECEIVE_FOLDERS``
-* 10000 folders, ``MAXIMUM_STORE_FOLDERS``
-* 28672 named properties, ``MAXIMUM_PROPNAME_NUMBER``
+* 28 billion folders (2^48 possible objects, divided by the typical GLOBCNT number allocation strategy, ``SYSTEM_ALLOCATED_EID_RANGE``)
+* 28672 named properties, ``MAXIMUM_PROPNAME_NUMBER`` (MAPI technically could do 32767.)
 
 Outlook limits:
 
