@@ -2,3 +2,4 @@
 * `Outlook invokes unspecified behavior with regard to PR_SENSITIVITY <https://github.com/MicrosoftDocs/office-developer-client-docs/commit/2b25ef7d3b6c3531a133e7141ca69b908cba29d3>`_
 * `Fix size mentions for named properties <https://github.com/MicrosoftDocs/office-developer-client-docs/commit/7154a25986c2ff288c45ce2226fc99992a0068c1>`_
 * `Mention EX2019 behavior with regard to SPropertyRestriction <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/618>`_
+* `MAPI_HARD_DELETE not fully documented <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/643>`_
