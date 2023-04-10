@@ -5,3 +5,4 @@ Instances where Microsoft documentation was updated.
 * `Fix size mentions for named properties <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/610>`_
 * `Mention EX2019 behavior with regard to SPropertyRestriction <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/618>`_
 * `MAPI_HARD_DELETE not fully documented <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/643>`_
+* `relationship between DIR_ENTRYID and CONTAB_ENTRYID <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/649>`_
