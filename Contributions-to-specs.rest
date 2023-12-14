@@ -6,3 +6,5 @@ Instances where Microsoft documentation was updated.
 * `Mention EX2019 behavior with regard to SPropertyRestriction <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/618>`_
 * `MAPI_HARD_DELETE not fully documented <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/643>`_
 * `relationship between DIR_ENTRYID and CONTAB_ENTRYID <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/649>`_
+* `EWS: Month can have value 0 as well <https://github.com/MicrosoftDocs/office-developer-exchange-docs/pull/368>`_
+* `EWS: Default property table with bogus entry <https://github.com/MicrosoftDocs/office-developer-exchange-docs/pull/369>`_
