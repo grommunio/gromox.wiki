@@ -11,4 +11,6 @@ Instances where Microsoft documentation was updated.
 
 Still to be filed:
 
-* OXCMAPIHTTP §2.2.1 fails to mentions that OXCNSPI, when run over MAPIHTTP rather than RPCH, has extra *HasValue* bytes in STRING_ARRAY, WSTRING_ARRAY, BINARY_ARRAY, restrictions and propvals. (The OXCMAPIHTTP spec is *not* in github, which means there is no classic pull-request-based collaboration possible.)
+* MS-OXCMAPIHTTP §2.2.1 fails to mentions that OXCNSPI, when run over MAPIHTTP rather than RPCH, has extra *HasValue* bytes in STRING_ARRAY, WSTRING_ARRAY, BINARY_ARRAY, restrictions and propvals. (The OXCMAPIHTTP spec is *not* in github, which means there is no classic pull-request-based collaboration possible.)
+* MS-OXCRPC fails to mention AUX header type 0x52 (sent by Outlook) and what it means
+* MS-OXCRPC fails to mention AUX header type 0x43 (sent by Exchange) and what it means
