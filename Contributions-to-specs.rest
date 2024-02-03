@@ -8,3 +8,7 @@ Instances where Microsoft documentation was updated.
 * `relationship between DIR_ENTRYID and CONTAB_ENTRYID <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/649>`_
 * `EWS: Month can have value 0 as well <https://github.com/MicrosoftDocs/office-developer-exchange-docs/pull/368>`_
 * `EWS: Default property table with bogus entry <https://github.com/MicrosoftDocs/office-developer-exchange-docs/pull/369>`_
+
+Still to be filed:
+
+* OXCMAPIHTTP §2.2.1 fails to mentions that OXCNSPI, when run over MAPIHTTP rather than RPCH, has extra *HasValue* bytes in STRING_ARRAY, WSTRING_ARRAY, BINARY_ARRAY, restrictions and propvals. (The OXCMAPIHTTP spec is *not* in github, which means there is no classic pull-request-based collaboration possible.)
