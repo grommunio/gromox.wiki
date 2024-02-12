@@ -1,4 +1,4 @@
-Instances where Microsoft documentation was updated.
+Instances where we found underspecifications or outright bugs in Microsoft documentation/specifications:
 
 * `PT_LONG is not for the unsigned <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/613>`_
 * `Outlook invokes unspecified behavior with regard to PR_SENSITIVITY <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/535>`_
@@ -9,6 +9,14 @@ Instances where Microsoft documentation was updated.
 * `EWS: Month can have value 0 as well <https://github.com/MicrosoftDocs/office-developer-exchange-docs/pull/368>`_
 * `EWS: Default property table with bogus entry <https://github.com/MicrosoftDocs/office-developer-exchange-docs/pull/369>`_
 
+Major unsolved annoyances:
+
+* The repository `open_specs_exchange <https://github.com/MicrosoftDocs/open_specs_exchange>`_ is erroneously set to private and cannot be edited like the others, **wth** (`bugreport <https://github.com/MicrosoftDocs/feedback/issues/3835>`_)
+
+Filed without PR (because open_specs_exchange):
+
+* `GUID_NULL can occur in OP_REPLY rules <https://github.com/MicrosoftDocs/feedback/issues/3990>`_
+
 Still to be filed:
 
 * MS-OXCMAPIHTTP §2.2.1 fails to mentions that OXCNSPI, when run over MAPIHTTP rather than RPCH, has extra *HasValue* bytes in STRING_ARRAY, WSTRING_ARRAY, BINARY_ARRAY, restrictions and propvals. (The OXCMAPIHTTP spec is *not* in github, which means there is no classic pull-request-based collaboration possible.)
@@ -17,4 +25,4 @@ Still to be filed:
 
 Specifications written ourselves:
 
-* ``gromox/doc/outlook_rule_spec.rst``
+* PR_RW_RULES_STREAM: ``gromox/doc/outlook_rule_spec.rst``
