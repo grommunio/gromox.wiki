@@ -3,6 +3,7 @@ C Application interfaces
 The MSMAPI C API and KGWC mapi4linux API have a ``struct SPropValue`` like so:
 
 .. code-block:: c
+
    struct SPropValue {
        union _UPV {
            char *lpszA;
