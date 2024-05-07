@@ -16,6 +16,7 @@ Major unsolved annoyances:
 Filed without PR (because open_specs_exchange):
 
 * `GUID_NULL can occur in OP_REPLY rules <https://github.com/MicrosoftDocs/feedback/issues/3990>`_
+* `Improper example note in OXOCAL response generation <https://github.com/MicrosoftDocs/feedback/issues/3997>`_
 
 Still to be filed:
 
