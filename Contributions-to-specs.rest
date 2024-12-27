@@ -8,6 +8,12 @@ Instances where we found underspecifications or outright bugs in Microsoft docum
 * `relationship between DIR_ENTRYID and CONTAB_ENTRYID <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/649>`_
 * `EWS: Month can have value 0 as well <https://github.com/MicrosoftDocs/office-developer-exchange-docs/pull/368>`_
 * `EWS: Default property table with bogus entry <https://github.com/MicrosoftDocs/office-developer-exchange-docs/pull/369>`_
+* `PT_LONG is wrongly documented to be unsigned <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/618/>`_
+* `EX Server 2019 behavior when evaluating a NULL value with a SPropertyRestriction <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/618/>`_
+* `Mention DELETE_HARD_DELETE flag for IMAPIFolder::DeleteFolder <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/643>`_
+* `Update flag descriptions of PR_RECIPIENT_FLAGS <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/771>`_
+* `Synchronize commonly-used-property-sets.md with info from MS-OXPROPS <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/780>`_
+* `Document more flags returned by IMAPIContainer::GetSearchCriteria <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/789>`_
 
 Major unsolved annoyances:
 
