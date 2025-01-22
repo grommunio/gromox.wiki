@@ -14,6 +14,7 @@ Instances where we found underspecifications or outright bugs in Microsoft docum
 * `Update flag descriptions of PR_RECIPIENT_FLAGS <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/771>`_
 * `Synchronize commonly-used-property-sets.md with info from MS-OXPROPS <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/780>`_
 * `Document more flags returned by IMAPIContainer::GetSearchCriteria <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/789>`_
+* `SCountRestriction <https://github.com/MicrosoftDocs/office-developer-client-docs/pull/792#pullrequestreview-2565560249>`_
 
 Major unsolved annoyances:
 
