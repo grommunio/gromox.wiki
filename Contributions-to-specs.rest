@@ -30,6 +30,7 @@ Still to be filed:
 * MS-OXCMAPIHTTP §2.2.1 fails to mentions that OXCNSPI, when run over MAPIHTTP rather than RPCH, has extra *HasValue* bytes in STRING_ARRAY, WSTRING_ARRAY, BINARY_ARRAY, restrictions and propvals. (The OXCMAPIHTTP spec is *not* in github, which means there is no classic pull-request-based collaboration possible.)
 * MS-OXCRPC fails to mention AUX header type 0x52 (sent by Outlook) and what it means
 * MS-OXCRPC fails to mention AUX header type 0x43 (sent by Exchange) and what it means
+* MS-OXNSPI fails to specify PT_I8, PT_FLOAT, PT_DOUBLE property types. (emsmdb32.dll has no problem reading such PTs, and DCERPC/C706 _does_ specify suitable low-level encodings)
 
 Specifications written ourselves:
 
