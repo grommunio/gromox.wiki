@@ -27,10 +27,13 @@ Filed without PR (because open_specs_exchange):
 
 Still to be filed:
 
-* MS-OXCMAPIHTTP §2.2.1 fails to mentions that OXCNSPI, when run over MAPIHTTP rather than RPCH, has extra *HasValue* bytes in STRING_ARRAY, WSTRING_ARRAY, BINARY_ARRAY, restrictions and propvals. (The OXCMAPIHTTP spec is *not* in github, which means there is no classic pull-request-based collaboration possible.)
+* MS-OXCMAPIHTTP fails to mentions that OXNSPI, when run over MAPIHTTP rather than RPC, has different serialization:
+** (§2.2.1) extra *HasValue* bytes in STRING_ARRAY, WSTRING_ARRAY,  BINARY_ARRAY, restrictions and propvals
+** PT_OBJECT is serialized without the uint32 filler value
+** emsmdb32.dll supports receiving PT_FLOAT, PT_DOUBLE and PT_I8 over MH (just not RPC)
+** (The OXCMAPIHTTP spec is *not* in github, which means there is no classic pull-request-based collaboration possible.)
 * MS-OXCRPC fails to mention AUX header type 0x52 (sent by Outlook) and what it means
 * MS-OXCRPC fails to mention AUX header type 0x43 (sent by Exchange) and what it means
-* MS-OXNSPI fails to specify PT_I8, PT_FLOAT, PT_DOUBLE property types. (emsmdb32.dll has no problem reading such PTs, and DCERPC/C706 _does_ specify suitable low-level encodings)
 
 Specifications written ourselves:
 
